@@ -1,0 +1,8 @@
+{% extends 'users/layout.html' %}
+
+{% block body %}
+<h1>Hello, {{ request.user.first_name }}</h1>
+<h4>username: {{ request.user.username }}</h4>
+
+<a href="{% url 'logout' %}">Log out</a>
+ {% endblock %}

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Singlepage</title>
+    <style>
+        div {
+            display: none;
+        }
+    </style>
+    <script>
+
+        function showContent(page) {
+            document.querySelectorAll('div').forEach(div => {
+                div.style.display = "none";
+            });
+
+            document.querySelector(`#${page}`).style.display = "block";
+        }
+        document.addEventListener("DOMContentLoaded", () => {
+            document.querySelectorAll('button').forEach(button => {
+                button.onclick = () => { showContent(button.dataset.page); }
+            });
+        });
+    </script>
+
+</head>
+
+<body>
+
+    <h1>Hello</h1>
+
+    <button data-page="page1">Button1</button>
+    <button data-page="page2">Button2</button>
+    <button data-page="page3">Button3</button>
+    <div id="page1">
+        this is 1
+    </div>
+    <div id="page2">
+        this is 2
+    </div>
+    <div id="page3">
+        this is 3
+    </div>
+</body>
+
+</html>

@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        @keyframes fade {
+            0% {
+                opacity: 1;
+                height: auto;
+                padding: 20px;
+            }
+            50% {
+                opacity: 0.5;
+                height: auto;
+                padding: 5px;
+            }
+            75%{
+                opacity: 0.1;
+                height: auto;
+                padding: 0;
+            }
+            100%{
+                opacity: 0;
+                height: 0;
+                padding: 0;
+            }
+        }
+        .post {
+            background-color: aqua;
+            animation-name: fade;
+            animation-duration: 1s;
+            animation-fill-mode: forwards;
+            animation-play-state: paused;
+        }
+        
+    </style>
+    <script>
+        // listener for removing posts
+        document.addEventListener("click", event =>{
+            const element = event.target;
+            if (element.className === 'hide'){
+                element.parentElement.style.animationPlayState = 'running';
+                element.parentElement.addEventListener("animationend", () => {
+                     element.parentElement.remove();
+                });
+               
+            }
+            else{
+                document.querySelector('.hide').className.animationPlayState = 'paused';
+            }
+
+        });
+        // declaring JS variables
+        let start = 1;
+        let end = 20;
+        let isLoading = false;
+
+        // onscroll event handling 
+        window.onscroll = () => {
+            if(window.scrollY + window.innerHeight >= document.body.offsetHeight){
+                start = end + 1;
+                end = end + 20;
+                getPost();
+            }
+        }
+        // fetching post via getPost()
+        async function post(start, end) {
+
+            try {
+                const response = await fetch(`posts?start=${start}&end=${end}`);
+
+                if (!response.ok) {
+                    throw new Error(`${response.status} Not Found`);
+                }
+
+                const data = await response.json();
+                console.log(data)
+                return data;
+            }
+            catch (error) {
+                console.error(error);
+            }
+
+        }
+        
+        // base function 
+        async function getPost(){
+            
+            if (isLoading){
+                return;
+            }
+            isLoading = true;
+
+            let data = await post(start, end);
+
+            for (const postText of data.posts) {
+                const h1 = document.createElement("h1");
+                h1.className = "post";
+                h1.innerHTML = `${postText} <button class='hide'>Hide</button>`;
+                document.getElementById("content").append(h1);
+            }
+            isLoading = false;
+        }
+         // load handling
+        document.addEventListener("DOMContentLoaded", getPost);
+
+    </script>
+</head>
+
+<body>
+    <div id="content">
+
+    </div>
+</body>
+
+</html>
