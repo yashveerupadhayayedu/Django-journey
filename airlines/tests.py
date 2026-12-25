@@ -1,5 +1,5 @@
 from django.test import TestCase
-from .models import Airport, Flight, Passengers
+from .models import Airport, Flight
 
 class FlightTestCase(TestCase):
 
@@ -23,6 +23,9 @@ class FlightTestCase(TestCase):
         self.assertEqual(a.arrivals.count(), 1)
 
     def test_valid_flight(self):
-        pass
+        a = Airport.objects.get(code="AAA")
+        b = Airport.objects.get(code="BBB")
+        f = Flight.objects.get(origin=a, destination=b, duration=100)
+        self.assertTrue(f.is_valid_flight())
 
 
